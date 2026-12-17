@@ -67,14 +67,30 @@ def main():
       ('05_Hc_d0',[r['input']['hole_m']*1000 for r in hole_runs],[r['H_sep'] for r in hole_runs],
        'Диаметр отверстий d0, мм','Высота Hc, м','5. Принято Hc=400·d0'),
     ]
-    combined,axs=plt.subplots(3,2,figsize=(13,13),layout='constrained')
-    for (name,x,y,xlabel,ylabel,title),other in zip(specs,axs.flat):
-        fig,ax=plt.subplots(figsize=(8.5,5.5),layout='constrained')
+    notes = {
+        '01_Dc_Gk': 'Меняется Gk — расход конечного продукта с остаточной водой.\nТемпературы, влажности, свойства частиц и K=2,3 фиксированы.\nРасчётная зависимость; экспериментальная проверка не проводилась.',
+        '02_n_Dc': 'n = Fc·Dc²/d0²; Fc=0,03 и d0=2 мм постоянны.\nDc получен изменением Gk; n показано до округления.\nРазмещение отверстий и прочность решётки не проверены.',
+        '03_Fc_Dc': f'Фиксированы n={n_fixed}, d0=2 мм, V={base["V"]:.3f} м³/с.\nЗелёные точки: umf<u<ut; 0,4<ε<1; ΔPреш≥ΔPmin; 2%≤Fc≤10%.\numf — начало псевдоожижения; ut — скорость уноса.\nЭто условия модели, не подтверждение работоспособности.\nКачество сушки, время пребывания и прочность не проверены.',
+        '04_h_dc': 'При η=1 оценка h меньше диаметра частицы во всём диапазоне.\nЕё нельзя трактовать как рабочую высоту сплошного слоя.\nη=0,1 — условная чувствительность переноса, не калибровка.\nK=2,3 фиксировано; скорость и диаметр аппарата меняются.',
+        '05_Hc_d0': 'Принято Hст=20d0; H=4Hст; Hc=5H, поэтому Hc=400d0.\nЛинейность следует из конструктивных допущений статьи.\nКинетика сушки и достаточность сепарации не проверены.',
+    }
+    combined=plt.figure(figsize=(15,19),layout='constrained')
+    panels=combined.subfigures(3,2)
+    axs=[]
+    footers=[]
+    for panel in panels.flat:
+        aa=panel.subplots(2,1,gridspec_kw={'height_ratios':[3.2,1.4]})
+        axs.append(aa[0]); footers.append(aa[1]); aa[1].axis('off')
+    for (name,x,y,xlabel,ylabel,title),other,footer in zip(specs,axs,footers):
+        fig,(ax,note_ax)=plt.subplots(2,1,figsize=(9.5,8),layout='constrained',gridspec_kw={'height_ratios':[3.2,1.4]})
+        note_ax.axis('off')
+        for note in (note_ax,footer):
+            note.text(0,0.95,notes[name],va='top',fontsize=9,linespacing=1.5,transform=note.transAxes)
         for target in (ax,other):
             target.plot(x,y,label='Исследовательская модель v1')
             if name=='03_Fc_Dc':
                 good=[r for r in fixed if r['passes_selected_checks']]
-                target.scatter([r['Dc'] for r in good],[r['Fc']*100 for r in good],s=12,color='green',label='Проходит выбранные проверки')
+                target.scatter([r['Dc'] for r in good],[r['Fc']*100 for r in good],s=12,color='green',label='Выполняются расчётные ограничения*')
             if name=='04_h_dc':
                 target.plot(x,[v/.1 for v in y],linestyle='--',label='Чувствительность: η=0,1')
             target.set(xlabel=xlabel,ylabel=ylabel,title=title)
@@ -84,8 +100,8 @@ def main():
             if name.startswith(('03','04')): target.legend(fontsize=8)
         for ext in ('png','svg','pdf'): fig.savefig(OUT/f'{name}.{ext}',dpi=180)
         plt.close(fig)
-    axs.flat[-1].axis('off')
-    axs.flat[-1].text(0,.9,'Расчётные сценарии, не экспериментальные данные.\n\nGk=0,1–2 кг/с; dc=0,1–0,4 мм; d0=1–5 мм.\n\nПлотность частиц: сценарий 1500 кг/м³.\n\nДля графика 3 расход V фиксирован;\nв графике 2 меняется производительность.\n\nСмысл hидеал и ограничения: METHOD.md.',va='top',wrap=True)
+    axs[-1].axis('off')
+    axs[-1].text(0,.9,'Расчётные сценарии, не экспериментальные данные.\n\nGk=0,1–2 кг/с; dc=0,1–0,4 мм; d0=1–5 мм.\n\nПлотность частиц: сценарий 1500 кг/м³.\n\nДля графика 3 расход V фиксирован;\nв графике 2 меняется производительность.\n\nСмысл hидеал и ограничения: METHOD.md.',va='top',wrap=True)
     combined.savefig(OUT/'all_dependencies.png',dpi=180)
     combined.savefig(OUT/'all_dependencies.pdf')
     plt.close(combined)

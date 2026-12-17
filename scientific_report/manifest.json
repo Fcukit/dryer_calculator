@@ -31,7 +31,7 @@
   "sha256": {
     "dryer_research.py": "90b184d51cac7a4db6fa25ecfac63fc72c055d9179d48a4a4b6fcaec5f21c49c",
     "dryer_calculator.py": "3c32b0ca933b78b5a6861d65df5c42989ba41b9ae4c3c8e0c996023c34672fc3",
-    "build_scientific_report.py": "a78fb703d2079e38da94423e25000bd402ca6f98649f2647d95c31820b331f15",
+    "build_scientific_report.py": "7c57fb94a0e9fa4f95e1ef936243afc263d5c4007baf0d8ee4c4274c6db58ea3",
     "test_dryer_research.py": "b8e33819f561e28038274c87ac1d084e337d325d82ab0186da66f94cec437453"
   }
 }

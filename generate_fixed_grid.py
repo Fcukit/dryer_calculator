@@ -27,7 +27,9 @@ assert all(0 < row['Fc'] < 1 for row in rows)
 assert all(a['Fc'] > b['Fc'] for a, b in zip(rows, rows[1:]))
 with (out/'03b_Fc_Dc_fixed_n.csv').open('w', newline='', encoding='utf-8-sig') as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
-fig, ax = plt.subplots(figsize=(8, 5), layout='constrained')
+fig, (ax, note_ax) = plt.subplots(2, 1, figsize=(9, 8), layout='constrained', gridspec_kw={'height_ratios':[3,1.3]})
+note_ax.axis('off')
+note_ax.text(0,.95, f'Базовая точка: Gk=0,7 кг/с, Dc={r["D_selected"]:.3f} м, Fc≈3%.\nПо ней зафиксированы n={n} и d0=2 мм; далее меняется только Dc.\nКрасная точка — исходный расчёт, не эксперимент и не оптимум.\nГеометрическая зависимость: пригодность решётки здесь не проверяется.\nВерсия: исходный engineering; новый расчёт — в scientific_report.', va='top',fontsize=10,linespacing=1.5)
 ax.plot([a['Dc_m'] for a in rows], [a['Fc_pct'] for a in rows], label='Постоянные n и d0')
 ax.scatter([r['D_selected']], [100*n*d0**2/r['D_selected']**2], label='Базовая точка', color='tab:red')
 ax.set(xlabel='Диаметр сушилки Dc, м', ylabel='Доля живого сечения Fc, %',
