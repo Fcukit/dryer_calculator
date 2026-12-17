@@ -1,0 +1,17 @@
+test_conservation_across_scenarios (test_dryer_research.ResearchChecks.test_conservation_across_scenarios) ... ok
+test_geometric_identity_and_transfer_scaling (test_dryer_research.ResearchChecks.test_geometric_identity_and_transfer_scaling) ... ok
+test_invalid_inputs (test_dryer_research.ResearchChecks.test_invalid_inputs) ... ok
+test_physical_trends (test_dryer_research.ResearchChecks.test_physical_trends) ... ok
+test_reference_properties (test_dryer_research.ResearchChecks.test_reference_properties) ... ok
+test_scale_invariance (test_dryer_research.ResearchChecks.test_scale_invariance) ... ok
+test_article_contains_W_arithmetic_mismatch (test_dryer_calculator.TestDryerCalculator.test_article_contains_W_arithmetic_mismatch)
+Напечатанная в статье формула W с исходными данными дает ~0.12917, ... ok
+test_published_article_results (test_dryer_calculator.TestDryerCalculator.test_published_article_results)
+Режим article должен воспроизводить контрольные числа публикации. ... ok
+test_standard_psychrometric_x0 (test_dryer_calculator.TestDryerCalculator.test_standard_psychrometric_x0)
+Проверяем, что психрометрия реально считается формулой, а не подставляется. ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.007s
+
+OK

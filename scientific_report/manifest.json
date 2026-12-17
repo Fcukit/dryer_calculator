@@ -1,0 +1,37 @@
+{
+  "python": "3.14.7",
+  "matplotlib": "3.11.1",
+  "model": "research_v1",
+  "baseline": {
+    "product_kg_s": 0.7,
+    "moisture_in": 0.16,
+    "moisture_out": 0.005,
+    "particle_mm": 1.2,
+    "particle_density": 1500.0,
+    "solid_cp": 0.8,
+    "material_in_C": 20.0,
+    "air_in_C": 20.0,
+    "rh_in": 0.72,
+    "hot_air_C": 150.0,
+    "exhaust_C": 70.0,
+    "product_C": 68.0,
+    "pressure_kPa": 101.325,
+    "heat_loss_fraction": 0.1,
+    "fluidization_number": 2.3,
+    "hole_m": 0.002,
+    "open_fraction": 0.03,
+    "grid_zeta": 1.75,
+    "packed_voidage": 0.4,
+    "voidage_exponent": 0.21,
+    "diffusion_20": 2.19e-05,
+    "diffusion_exponent": 1.5,
+    "transfer_efficiency": 1.0,
+    "g": 9.81
+  },
+  "sha256": {
+    "dryer_research.py": "90b184d51cac7a4db6fa25ecfac63fc72c055d9179d48a4a4b6fcaec5f21c49c",
+    "dryer_calculator.py": "3c32b0ca933b78b5a6861d65df5c42989ba41b9ae4c3c8e0c996023c34672fc3",
+    "build_scientific_report.py": "a78fb703d2079e38da94423e25000bd402ca6f98649f2647d95c31820b331f15",
+    "test_dryer_research.py": "b8e33819f561e28038274c87ac1d084e337d325d82ab0186da66f94cec437453"
+  }
+}
